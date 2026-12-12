@@ -152,7 +152,7 @@ This validates the repo, writes research-intel artifacts to `artifacts/research-
 [docs/examples/demo-benchmark-current.md](docs/examples/demo-benchmark-current.md) and can be refreshed with
 `make refresh-demo-proof`. The research-intel refresh path seeds the local pancreatic oncology watch catalog, writes
 digest artifacts, and populates the `/research-intel` workspace for local exploration.
-If you want to package a comparable external benchmark, start with [docs/LABELING_GUIDE.md](docs/LABELING_GUIDE.md) and [docs/BENCHMARK_SUBMISSIONS.md](docs/BENCHMARK_SUBMISSIONS.md).
+If you want to package a comparable external benchmark, start with [docs/LABELING_GUIDE.md](docs/LABELING_GUIDE.md) and [docs/BENCHMARK_SUBMISSIONS.md](docs/BENCHMARK_SUBMISSIONS.md). To build the first benchmark on real de-identified reports from MIMIC-IV-Note, follow [docs/MIMIC_BENCHMARK.md](docs/MIMIC_BENCHMARK.md).
 
 To inspect the watchtower schedule or run only due sources:
 
@@ -319,7 +319,7 @@ Manual dispatch now also supports `smoke_scope=fhir-success-only` and `smoke_sco
 - Public benchmark pack: [docs/LABELING_GUIDE.md](docs/LABELING_GUIDE.md), [docs/BENCHMARK_SUBMISSIONS.md](docs/BENCHMARK_SUBMISSIONS.md), [docs/examples/benchmark-label-template.jsonl](docs/examples/benchmark-label-template.jsonl), [docs/examples/benchmark-prediction-template.jsonl](docs/examples/benchmark-prediction-template.jsonl), [docs/examples/benchmark-submission-template.json](docs/examples/benchmark-submission-template.json)
 - Architecture and roadmap: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/PHASES.md](docs/PHASES.md)
 - API and data model: [docs/API_SPEC.md](docs/API_SPEC.md), [docs/DATA_MODEL.md](docs/DATA_MODEL.md)
-- Evaluation and deployment: [docs/EVALUATION.md](docs/EVALUATION.md), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+- Evaluation and deployment: [docs/EVALUATION.md](docs/EVALUATION.md), [docs/MIMIC_BENCHMARK.md](docs/MIMIC_BENCHMARK.md), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 - Release posture: [CHANGELOG.md](CHANGELOG.md), [docs/RELEASE_RUNBOOK.md](docs/RELEASE_RUNBOOK.md), [docs/RELEASE_READINESS.md](docs/RELEASE_READINESS.md), [docs/RELEASE_NOTES_TEMPLATE.md](docs/RELEASE_NOTES_TEMPLATE.md)
 - Safety and project posture: [docs/SAFETY_AND_COMPLIANCE.md](docs/SAFETY_AND_COMPLIANCE.md), [docs/OPEN_SOURCE_STRATEGY.md](docs/OPEN_SOURCE_STRATEGY.md)
 - Audience one-pagers: [docs/outreach/FOR_RESEARCHERS.md](docs/outreach/FOR_RESEARCHERS.md), [docs/outreach/FOR_EDUCATORS.md](docs/outreach/FOR_EDUCATORS.md), [docs/outreach/FOR_INFORMATICS_PROFESSIONALS.md](docs/outreach/FOR_INFORMATICS_PROFESSIONALS.md)
