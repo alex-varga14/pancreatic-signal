@@ -39,6 +39,9 @@ jobs:
       - name: Install API dependencies
         run: make api-install
 
+      - name: Install benchmark extra (system B tests)
+        run: cd apps/api && python -m pip install -e ".[benchmark]"
+
       - name: Install web dependencies
         run: npm install --prefix apps/web
 
