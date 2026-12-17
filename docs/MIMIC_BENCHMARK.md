@@ -72,7 +72,31 @@ Eligible exams are CT and MRI studies of the abdomen, pancreas or biliary tree, 
 ## Systems compared
 
 - **A: frozen rules.** The current deterministic engine, scored with `score_reports_rules.py`.
-- **B: rules plus ConText.** The same rules with medSpaCy's ConText for negation, history and uncertainty. Planned as a follow-up change.
-- **C: a local open-weight model.** Run only on the labeler's own machine, never through a hosted API. Planned as a follow-up change. It is a comparison point, not a replacement for the explainable triage path.
+- **B: rules plus ConText.** The same rule families, patterns, weights and scoring, scored with `score_reports_context.py`. medSpaCy's ConText decides whether each match counts: negated, historical and family matches never count; hypothetical matches count only for the follow-up family ("if it grows, recommend EUS" is still a recommendation); uncertain matches count and are marked. The ontology's negation phrases are added as ConText rules, except those that already contain a target pattern, which ConText's built-in rules cover. Every excluded match is written to the prediction file with its reason.
+- **C: a local open-weight model.** Scored with `score_reports_local_llm.py`, which sends each report to an OpenAI-compatible server on this machine (Ollama by default) at temperature 0, with the label guide's rules as instructions, and asks for the four labels, `unsure` and the driving phrase. The script refuses any host other than `localhost`, `127.0.0.1` or `::1` and ignores proxy settings, so report text cannot leave the machine through it. A reply that is not valid JSON counts as no labels and is flagged. It is a comparison point, not a replacement for the explainable triage path.
+
+### Running systems B and C
+
+System B needs the `benchmark` extra, which installs medSpaCy. medSpaCy 1.3 installs on Python 3.11 and 3.12, not yet on 3.13.
+
+```bash
+pip install -e "apps/api[benchmark]"
+python scripts/score_reports_context.py --reports /secure/ps-benchmark/reports.jsonl \
+  --out /secure/ps-benchmark/system_b.jsonl
+```
+
+ConText misses some cues, such as "status post". Add rules for them only from what the dev set shows, as a JSON list passed with `--context-rules`, for example `[{"literal": "status post", "category": "HISTORICAL", "direction": "FORWARD"}]`, and freeze that file before scoring the test set. Its hash goes in the freeze record.
+
+System C needs no Python package, only a model server running on the same machine. With [Ollama](https://ollama.com):
+
+```bash
+ollama pull gpt-oss:20b
+python scripts/score_reports_local_llm.py --reports /secure/ps-benchmark/reports.jsonl \
+  --out /secure/ps-benchmark/system_c.jsonl --model gpt-oss:20b
+```
+
+Pick the model on the dev set and keep it fixed for the test set; the freeze record holds the model name and the prompt hash. Any open-weight model the machine can run works; a smaller one is fine for a first pass.
+
+Both scripts write the same prediction format as system A, so `benchmark_stats.py metrics` and `run_external_eval.py` read them unchanged.
 
 Recall on `should_flag` is the primary measure, reported with precision, specificity and F1 beside it.

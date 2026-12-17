@@ -13,6 +13,8 @@ This repository is still pre-release, but the goal is to keep the path to a rese
   - [`scripts/labeling_sheet.py`](scripts/labeling_sheet.py) exports a labeling CSV and imports the filled sheet with checks for yes/no values, buckets, duplicates and quoted driving phrases
   - [`scripts/benchmark_stats.py`](scripts/benchmark_stats.py) adds bootstrap 95% confidence intervals, recall within each label, stratum and bucket, results without unsure cases, and Cohen's kappa between labelers
   - [`scripts/score_reports_rules.py`](scripts/score_reports_rules.py) scores reports with the frozen rule engine (system A) and records the git commit and rules-file hash
+  - [`scripts/score_reports_context.py`](scripts/score_reports_context.py) scores reports with the same rules plus medSpaCy ConText (system B), dropping negated, historical, family and most hypothetical matches and recording each excluded match. Needs the new optional `benchmark` extra (`medspacy`, Python 3.11 or 3.12)
+  - [`scripts/score_reports_local_llm.py`](scripts/score_reports_local_llm.py) scores reports with a language model on the same machine (system C) through an OpenAI-compatible endpoint such as Ollama, refuses any non-loopback host, and records the model and prompt hash. Standard library only
 - Label guide v2 rules in [`docs/LABELING_GUIDE.md`](docs/LABELING_GUIDE.md): label what the report says, an `unsure` flag, a `post-surgical or historical` bucket, and a quoted `driving_phrase` for every "yes"
 
 ## 0.10.0 - 2026-06-11
