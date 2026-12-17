@@ -6,6 +6,15 @@ This repository is still pre-release, but the goal is to keep the path to a rese
 
 ## Unreleased
 
+### Added
+
+- MIMIC-IV-Note benchmark kit, documented in [`docs/MIMIC_BENCHMARK.md`](docs/MIMIC_BENCHMARK.md). All scripts run locally on the credentialed user's machine and are tested only on synthetic, MIMIC-shaped files:
+  - [`scripts/sample_mimic_radiology.py`](scripts/sample_mimic_radiology.py) draws a seeded, enriched 500-report sample (150 random abdomen, 100 hard cases, 250 pancreas mentions) with a stratified 100/400 dev/test split, and refuses to write inside the repository outside `artifacts/`
+  - [`scripts/labeling_sheet.py`](scripts/labeling_sheet.py) exports a labeling CSV and imports the filled sheet with checks for yes/no values, buckets, duplicates and quoted driving phrases
+  - [`scripts/benchmark_stats.py`](scripts/benchmark_stats.py) adds bootstrap 95% confidence intervals, recall within each label, stratum and bucket, results without unsure cases, and Cohen's kappa between labelers
+  - [`scripts/score_reports_rules.py`](scripts/score_reports_rules.py) scores reports with the frozen rule engine (system A) and records the git commit and rules-file hash
+- Label guide v2 rules in [`docs/LABELING_GUIDE.md`](docs/LABELING_GUIDE.md): label what the report says, an `unsure` flag, a `post-surgical or historical` bucket, and a quoted `driving_phrase` for every "yes"
+
 ## 0.10.0 - 2026-06-11
 
 ### Fixed

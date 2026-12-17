@@ -22,6 +22,12 @@ Optional reviewer-facing fields:
 - `reviewer_focus`
 - `expected_rationale_codes`
 
+Fields added for the MIMIC benchmark (written by `scripts/labeling_sheet.py import`; the evaluation code ignores them, so older tools keep working):
+
+- `unsure`
+- `driving_phrase`
+- `labeler`
+
 See the minimal template in [`docs/examples/benchmark-label-template.jsonl`](./examples/benchmark-label-template.jsonl). To run the new comparable external evaluation helper, pair that label file with a score file that follows [`docs/examples/benchmark-prediction-template.jsonl`](./examples/benchmark-prediction-template.jsonl).
 If you also want the generated external bundle to carry dataset framing, labeling-policy notes, or cohort descriptions, pair the label and prediction files with the optional manifest template in [`docs/examples/benchmark-manifest-template.json`](./examples/benchmark-manifest-template.json).
 
@@ -106,6 +112,7 @@ Use this to group cases into recurring benchmark slices such as:
 - `secondary signs`
 - `follow-up only`
 - `pancreatitis confounder`
+- `post-surgical or historical`
 - `negative control`
 
 The generated external bundle uses this field for dataset coverage counts and queue-preview labels.
@@ -125,6 +132,17 @@ Use this to record the deterministic or conceptual cues you expect a transparent
 3. Add a short note describing why the case was labeled that way.
 4. Resolve disagreements by citing the phrase that drove the decision.
 5. Keep borderline follow-up cases in the dataset instead of deleting them.
+
+## Rules added for the MIMIC benchmark (v2)
+
+These apply to every labeled set from the [MIMIC-IV-Note benchmark kit](./MIMIC_BENCHMARK.md) and are checked when a filled sheet is imported.
+
+1. **Label what the report says, not what guidelines would say.** If a 2 cm cyst has no follow-up recommendation, `action_worthy_followup` stays `false`, even if a guideline would recommend one. The benchmark measures reading, not clinical management.
+2. **Mark `unsure` instead of guessing.** Set `unsure=yes` when you cannot decide. Still give your best answer for the four labels. Results are reported with and without unsure cases, and unsure cases are talked through between labelers.
+3. **Use `post-surgical or historical` for past disease.** Prior resection, treated cancer, or "history of" with no new finding goes in this bucket. Label the four fields on what is current.
+4. **Quote the phrase that drove every "yes".** Copy it from the report into `driving_phrase`, word for word. The import refuses a "yes" with no phrase, or a phrase that does not appear in the report. This makes disagreements quick to settle and gives error analysis something concrete to point at.
+
+Two labelers label the development set separately. `scripts/benchmark_stats.py agreement` reports Cohen's kappa per label and lists every disagreement. A kappa of about 0.7 or higher on `should_flag` is a reasonable bar before labeling the test set.
 
 ## Error bucket rubric
 
